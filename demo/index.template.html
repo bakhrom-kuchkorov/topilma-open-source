@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>TOPILMA Matcher · Demo</title>
+<style>
+:root{--bg:#f5f6f3;--card:#fff;--ink:#17342f;--soft:#637771;--muted:#e5ebe6;--green:#11674f;--green-dark:#084b3a;--green-light:#e3f3e9;--blue:#316888;--blue-light:#e8f1f8;--amber:#885617;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #3ba77f;outline-offset:3px}a{color:var(--green)}.wrap{max-width:1160px;margin:auto;padding:0 28px}.header{background:#fff;border-bottom:1px solid var(--muted)}.nav{display:flex;justify-content:space-between;align-items:center;min-height:74px;gap:16px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:39px;height:39px;border-radius:11px;background:var(--green-dark);color:white;display:grid;place-items:center;font-weight:850;font-size:24px}.brandname{font-weight:850;font-size:18px;letter-spacing:.08em}.subbrand{font-size:12px;color:var(--soft)}.lang{display:flex;align-items:center;border:1px solid #cfdcd3;border-radius:9px;background:#fff;padding:7px 10px;font-weight:650}.intro{padding:45px 0 23px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px}.intro h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.04em;margin:0 0 12px}.intro p{max-width:690px;margin:0;color:var(--soft);font-size:16px}.version{white-space:nowrap;color:var(--green-dark);font-size:13px;font-weight:700;border:1px solid #d4e2d7;padding:7px 11px;border-radius:6px}.privacy{display:flex;gap:12px;align-items:flex-start;background:#edf4ed;border:1px solid #d5e6d9;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;color:#294f3f}.privacy strong{display:block;margin-bottom:2px}.privacy-dot{flex:0 0 9px;height:9px;border-radius:50%;background:var(--green);margin-top:6px}.presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}.presets strong{font-size:13px;margin-right:5px}.chip{border:1px solid #cbd9ce;border-radius:100px;background:#fff;padding:7px 13px;font-size:13px;font-weight:650}.chip:hover,.chip[aria-pressed=true]{background:var(--green-light);border-color:var(--green);color:var(--green-dark)}.clear{margin-left:auto;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.panel{background:var(--card);border:1px solid #dce6df;border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 20px #17342f08}.panel-head{padding:20px 24px;display:flex;gap:12px;align-items:center;background:#f0f7f1;border-bottom:1px solid #e1eae3}.found .panel-head{background:#edf5fa}.marker{width:10px;height:35px;border-radius:20px;background:var(--green)}.found .marker{background:var(--blue)}h2{font-size:21px;line-height:1.2;margin:0;letter-spacing:-.02em}.form-body{padding:20px 24px 24px;display:grid;gap:15px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}input,textarea{width:100%;border:1px solid #cfdcd3;border-radius:9px;padding:11px 12px;background:#fff;min-width:0}input{height:46px}textarea{min-height:79px;resize:vertical}input:focus,textarea:focus{border-color:#369479}.help{font-size:13px;color:var(--soft);margin:0}.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 26px}.primary{border:none;background:var(--green-dark);color:#fff;border-radius:12px;padding:13px 22px;min-width:185px;font-weight:750;box-shadow:0 3px 9px #06443125}.primary:hover{background:#11674f}.results{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(310px,1.6fr);gap:17px;margin-bottom:18px}.result-body{padding:24px}.scorecard{background:var(--green-dark);color:#fff;border-color:#084b3a}.scorecard .result-body{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:14px}.scorecard h2{color:#b9dacc;font-size:15px;letter-spacing:0;font-weight:650}.scoreline{display:flex;align-items:baseline;gap:4px;line-height:1}.score{font-size:70px;font-weight:850;letter-spacing:-.065em;font-variant-numeric:tabular-nums}.denom{font-size:20px;color:#b9dacc;font-weight:650}.status{font-size:16px;font-weight:700;margin:0}.coverage{border-top:1px solid #ffffff35;padding-top:17px;color:#bbdfcf;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.coverage strong{font-size:23px;color:#fff}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.detail-head .help{text-align:right}.rows{display:grid;gap:14px}.feature{display:grid;grid-template-columns:minmax(91px,1fr) minmax(60px,2fr) 75px;align-items:center;gap:12px}.feature-name{font-size:13px;font-weight:650}.track{height:8px;background:#e7eee8;border-radius:12px;overflow:hidden}.fill{height:100%;border-radius:12px;background:var(--green);transition:width .2s}.points{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700}.missing{color:var(--soft);font-weight:500}.note{margin:0 0 35px;font-size:13px;color:var(--soft);max-width:850px}.error{color:#9e302e;font-size:13px;margin:0}.footer{border-top:1px solid #dce4dc;padding:25px 0;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a{font-weight:650;text-decoration:none}
+@media(max-width:760px){.wrap{padding:0 16px}.intro{display:block;padding-top:29px}.version{display:inline-block;margin-top:14px}.grid,.results{grid-template-columns:1fr}.form-body,.panel-head,.result-body{padding:18px}.actions{align-items:stretch;flex-direction:column}.primary{width:100%}.clear{margin-left:0}.score{font-size:60px}.detail-head{align-items:flex-start}.detail-head .help{text-align:left}.feature{grid-template-columns: minmax(82px,1fr) minmax(60px,1.5fr) 64px;gap:7px}}
+@media(max-width:370px){.form-row{grid-template-columns:1fr}.brandname{font-size:15px}.brandmark{width:32px;height:32px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap nav">
+  <div class="brand"><div class="brandmark" aria-hidden="true">T</div><div><div class="brandname">TOPILMA</div><div class="subbrand">Open Source / Matcher</div></div></div>
+  <select class="lang" id="language" aria-label="Интерфейс тили"><option value="uz">Ўзбекча</option><option value="en">English</option><option value="ru">Русский</option></select>
+</div></header>
+<main class="wrap">
+  <section class="intro"><div><h1 data-i18n="title">Буюмларни солиштириш</h1><p data-i18n="subtitle">Йўқолган ва топилган буюм ҳақидаги маълумотларни киритинг. Matcher ўхшашликни ҳисоблаб, ҳар бир мезоннинг натижасини кўрсатади.</p></div><span class="version">Matcher Demo 0.1.0</span></section>
+  <div class="privacy"><span class="privacy-dot" aria-hidden="true"></span><div><strong data-i18n="privacyTitle">Браузер ичидаги демо</strong><span data-i18n="privacyBody">Киритилган маълумотлар серверга юборилмайди ва сақланмайди. Фақат шартли мисоллардан фойдаланинг — шахсий маълумот ёки ҳужжат рақамларини киритманг.</span></div></div>
+  <div class="presets"><strong data-i18n="examples">Мисоллар:</strong>
+    <button class="chip preset" type="button" data-preset="strong" data-i18n="strong" aria-pressed="true">Кучли мослик</button>
+    <button class="chip preset" type="button" data-preset="partial" data-i18n="partial" aria-pressed="false">Қисман мослик</button>
+    <button class="chip preset" type="button" data-preset="mismatch" data-i18n="mismatch" aria-pressed="false">Тоифа мос эмас</button>
+    <button class="chip clear" type="button" id="clear" data-i18n="clear">Тозалаш</button>
+  </div>
+  <form id="comparison">
+    <div class="grid">
+      <section class="panel lost"><div class="panel-head"><span class="marker" aria-hidden="true"></span><h2 data-i18n="lost">Йўқолган буюм</h2></div>
+        <div class="form-body">
+          <div><label for="lost-category" data-i18n="categoryLabel">Буюм тури *</label><input id="lost-category" required maxlength="80" autocomplete="off" placeholder="hamyon"></div>
+          <div><label for="lost-description" data-i18n="description">Тавсиф</label><textarea id="lost-description" maxlength="500" autocomplete="off" placeholder="qora charm hamyon"></textarea></div>
+          <div class="form-row">
+            <div><label for="lost-color" data-i18n="color">Ранги</label><input id="lost-color" maxlength="80" autocomplete="off" placeholder="qora"></div>
+            <div><label for="lost-locality" data-i18n="locality">Шаҳар / ҳудуд</label><input id="lost-locality" maxlength="80" autocomplete="off" placeholder="Toshkent"></div>
+          </div>
+          <div><label for="lost-date" data-i18n="lostDate">Йўқолган сана</label><input id="lost-date" type="date" min="0001-01-01" max="9999-12-31"></div>
+        </div>
+      </section>
+      <section class="panel found"><div class="panel-head"><span class="marker" aria-hidden="true"></span><h2 data-i18n="found">Топилган буюм</h2></div>
+        <div class="form-body">
+          <div><label for="found-category" data-i18n="categoryLabel">Буюм тури *</label><input id="found-category" required maxlength="80" autocomplete="off" placeholder="кошелёк"></div>
+          <div><label for="found-description" data-i18n="description">Тавсиф</label><textarea id="found-description" maxlength="500" autocomplete="off" placeholder="чёрный кожаный кошелёк"></textarea></div>
+          <div class="form-row">
+            <div><label for="found-color" data-i18n="color">Ранги</label><input id="found-color" maxlength="80" autocomplete="off" placeholder="чёрный"></div>
+            <div><label for="found-locality" data-i18n="locality">Шаҳар / ҳудуд</label><input id="found-locality" maxlength="80" autocomplete="off" placeholder="Ташкент"></div>
+          </div>
+          <div><label for="found-date" data-i18n="foundDate">Топилган сана</label><input id="found-date" type="date" min="0001-01-01" max="9999-12-31"></div>
+        </div>
+      </section>
+    </div>
+    <div class="actions"><p class="help" data-i18n="required">* Буюм тури мажбурий; бошқа майдонлар ихтиёрий.</p><button class="primary" type="submit" data-i18n="compare">Солиштириш →</button></div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </form>
+  <section class="results" aria-label="Натижа" id="results">
+    <div class="panel scorecard"><div class="result-body"><h2 data-i18n="matchScore">Мослик балли</h2><div class="scoreline"><span id="score" class="score">—</span><span class="denom">/100</span></div><p class="status" id="status" role="status" aria-live="polite"></p><div class="coverage"><span data-i18n="coverage">Маълумот қамрови</span><strong id="coverage">—</strong></div></div></div>
+    <div class="panel"><div class="result-body"><div class="detail-head"><h2 data-i18n="breakdown">Балл тақсимоти</h2><p class="help" data-i18n="outOf">олинган / максимал</p></div><div id="features" class="rows"></div></div></div>
+  </section>
+  <p class="note" data-i18n="disclaimer">Балл эҳтимоллик ёки мулк эгалигининг исботи эмас. 45 балл — дастлабки саралаш чегараси. Демода чекланган кўп тилли луғат қўлланади; шахсни тасдиқлаш алоҳида амалга оширилади.</p>
+</main>
+<footer class="wrap footer"><span>Apache-2.0 · TOPILMA Open Source</span><a href="https://github.com/bakhrom-kuchkorov/topilma-open-source" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+<script>
+/*__MATCHER__*/
+const vocabulary = /*__VOCAB__*/;
+const matcher = TopilmaMatcher.createMatcher(vocabulary);
+const messages = {
+uz:{title:"Буюмларни солиштириш",subtitle:"Йўқолган ва топилган буюм ҳақидаги маълумотларни киритинг. Matcher ўхшашликни ҳисоблаб, ҳар бир мезоннинг натижасини кўрсатади.",privacyTitle:"Браузер ичидаги демо",privacyBody:"Киритилган маълумотлар серверга юборилмайди ва сақланмайди. Фақат шартли мисоллардан фойдаланинг — шахсий маълумот ёки ҳужжат рақамларини киритманг.",examples:"Мисоллар:",strong:"Кучли мослик",partial:"Қисман мослик",mismatch:"Тоифа мос эмас",clear:"Тозалаш",lost:"Йўқолган буюм",found:"Топилган буюм",categoryLabel:"Буюм тури *",category:"Буюм тури",description:"Тавсиф",color:"Ранги",locality:"Шаҳар / ҳудуд",lostDate:"Йўқолган сана",foundDate:"Топилган сана",date:"Сана",required:"* Буюм тури мажбурий; бошқа майдонлар ихтиёрий.",compare:"Солиштириш →",matchScore:"Мослик балли",coverage:"Маълумот қамрови",breakdown:"Балл тақсимоти",outOf:"олинган / максимал",disclaimer:"Балл эҳтимоллик ёки мулк эгалигининг исботи эмас. 45 балл — дастлабки саралаш чегараси. Демода чекланган кўп тилли луғат қўлланади; шахсни тасдиқлаш алоҳида амалга оширилади.",candidate:"Текшириш учун номзод",below:"Саралаш чегарасидан паст",excluded:"Тоифалар мос эмас — рад этилди",empty:"Буюмларни киритиб солиштиринг",changed:"Маълумот ўзгарди — қайта солиштиринг",missing:"Маълумот йўқ",invalid:"Иккала буюм турини ва саналарни текширинг.",language:"Интерфейс тили",results:"Натижа"},
+en:{title:"Compare two items",subtitle:"Enter lost and found item details. Matcher calculates similarity and explains each scoring feature.",privacyTitle:"In-browser demo",privacyBody:"Inputs are not sent to a server or stored by this demo. Use synthetic examples only — do not enter personal information or document numbers.",examples:"Examples:",strong:"Strong match",partial:"Partial match",mismatch:"Category mismatch",clear:"Clear",lost:"Lost item",found:"Found item",categoryLabel:"Item category *",category:"Category",description:"Description",color:"Color",locality:"City / locality",lostDate:"Date lost",foundDate:"Date found",date:"Date",required:"* Category is required; all other fields are optional.",compare:"Compare →",matchScore:"Match score",coverage:"Evidence coverage",breakdown:"Score breakdown",outOf:"earned / maximum",disclaimer:"A score is not a probability or proof of ownership. 45 points is a preliminary ranking threshold. This demo uses a limited multilingual vocabulary; ownership requires separate verification.",candidate:"Candidate for review",below:"Below ranking threshold",excluded:"Category mismatch — excluded",empty:"Enter two items to compare",changed:"Inputs changed — compare again",missing:"Missing information",invalid:"Check both item categories and dates.",language:"Interface language",results:"Result"},
+ru:{title:"Сравнение вещей",subtitle:"Введите сведения о потерянной и найденной вещи. Matcher рассчитает сходство и покажет вклад каждого критерия.",privacyTitle:"Демо в браузере",privacyBody:"Данные не отправляются на сервер и не сохраняются этим демо. Используйте только условные примеры — не вводите персональные данные или номера документов.",examples:"Примеры:",strong:"Сильное совпадение",partial:"Частичное совпадение",mismatch:"Разные категории",clear:"Очистить",lost:"Потерянная вещь",found:"Найденная вещь",categoryLabel:"Категория вещи *",category:"Категория",description:"Описание",color:"Цвет",locality:"Город / регион",lostDate:"Дата потери",foundDate:"Дата находки",date:"Дата",required:"* Категория обязательна; остальные поля необязательны.",compare:"Сравнить →",matchScore:"Балл совпадения",coverage:"Полнота данных",breakdown:"Распределение баллов",outOf:"получено / максимум",disclaimer:"Балл не является вероятностью или доказательством владения. 45 баллов — предварительный порог отбора. В демо используется ограниченный многоязычный словарь; право владения проверяется отдельно.",candidate:"Кандидат на проверку",below:"Ниже порога отбора",excluded:"Разные категории — исключено",empty:"Введите данные о двух вещах",changed:"Данные изменились — сравните снова",missing:"Нет данных",invalid:"Проверьте категории обеих вещей и даты.",language:"Язык интерфейса",results:"Результат"}
+};
+const lostExample={category:"hamyon",description:"qora charm hamyon",color:"qora",locality:"Toshkent",date:"2026-01-01"};
+const presets={
+  strong:{lost:lostExample,found:{category:"кошелёк",description:"чёрный кожаный кошелёк",color:"чёрный",locality:"Ташкент",date:"2026-01-03"}},
+  partial:{lost:lostExample,found:{category:"wallet",description:"brown wallet",color:"brown",locality:"Samarkand",date:"2026-01-04"}},
+  mismatch:{lost:lostExample,found:{category:"phone",description:"black phone",color:"black",locality:"Tashkent",date:"2026-01-03"}}
+};
+const fields=["category","description","color","locality","date"];
+const featureInfo=[["category",30],["description",30],["color",10],["locality",15],["date",15]];
+let lang="uz", result=null, state="empty", selected=null;
+const $=id=>document.getElementById(id);
+const t=key=>messages[lang][key];
+const fmt=n=>String(Math.round(n*100)/100);
+function read(side){return Object.fromEntries(fields.map(k=>[k,$(side+"-"+k).value]));}
+function write(side,report){fields.forEach(k=>$(side+"-"+k).value=report[k]||"");}
+function setSelected(preset){selected=preset;document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===preset)));}
+function showError(bool){$("error").hidden=!bool;$("error").textContent=bool?t("invalid"):"";}
+function render(){
+  $("score").textContent=result?fmt(result.score):"—";
+  $("coverage").textContent=result?result.coverage+"/100":"—";
+  const status=result?(!result.eligible?"excluded":result.score>=45?"candidate":"below"):state;
+  $("status").textContent=t(status);
+  $("results").setAttribute("aria-label",t("results"));
+  const rows=$("features");rows.replaceChildren();
+  for (const [name,weight] of featureInfo){
+    const f=result?.features.find(x=>x.name===name);
+    const row=document.createElement("div");row.className="feature";
+    const label=document.createElement("div");label.className="feature-name";label.textContent=t(name);
+    const track=document.createElement("div");track.className="track";track.setAttribute("aria-hidden","true");
+    const bar=document.createElement("div");bar.className="fill";bar.style.width=(f?.similarity!=null?f.similarity*100:0)+"%";track.append(bar);
+    const points=document.createElement("div");points.className="points"+(f?.similarity==null?" missing":"");
+    points.textContent=(f?.similarity==null?"—":fmt(f.points))+" / "+weight;
+    if(f&&f.similarity==null){points.title=t("missing");points.setAttribute("aria-label",t("missing")+" / "+weight);}
+    row.append(label,track,points);rows.append(row);
+  }
+}
+function run(){try{result=matcher.compare(read("lost"),read("found"));showError(false);render();}catch(e){result=null;state="empty";showError(true);render();}}
+function loadPreset(key){const p=presets[key];write("lost",p.lost);write("found",p.found);setSelected(key);run();}
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>loadPreset(b.dataset.preset)));
+$("clear").addEventListener("click",()=>{write("lost",{});write("found",{});setSelected(null);result=null;state="empty";showError(false);render();$("lost-category").focus();});
+$("comparison").addEventListener("input",()=>{result=null;state="changed";setSelected(null);showError(false);render();});
+$("comparison").addEventListener("submit",e=>{e.preventDefault();run();});
+$("language").addEventListener("change",e=>{
+  lang=e.target.value;document.documentElement.lang={uz:"uz-Cyrl",en:"en",ru:"ru"}[lang];
+  document.querySelectorAll("[data-i18n]").forEach(n=>n.textContent=t(n.dataset.i18n));
+  $("language").setAttribute("aria-label",t("language"));if(!$("error").hidden)showError(true);render();
+});
+loadPreset("strong");
+</script>
+</body>
+</html>

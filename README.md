@@ -56,6 +56,22 @@ print(rank_matches(lost, [found]))  # ranked candidate list
 
 The example uses invented reports. IDs are opaque internal references, not passport numbers or other identity numbers.
 
+## Browser demo
+
+The [standalone browser demo](docs/index.html) compares two item reports and displays the score, coverage and per-feature breakdown. Download `docs/index.html` from GitHub (use **Download raw file**) and open the downloaded file in a modern browser. No Python installation or server is required to use the HTML demo. It does not send or store input values; do not enter personal information.
+
+The interface supports Uzbek (Cyrillic), English and Russian. The browser implements the same preliminary scoring rules in JavaScript, using vocabulary generated from the Python module. Unicode case handling is designed for these supported languages, not guaranteed to be identical for every world script. The demo compares one pair rather than a collection of candidates.
+
+To update the demo after changing the source, run:
+
+```sh
+python demo/build_demo.py
+python demo/build_demo.py --check
+python -m unittest discover -s tests -v
+```
+
+Node.js is optional for using the demo but required for the JavaScript/Python parity test; that test is skipped when Node.js is unavailable.
+
 ## Scoring
 
 | Feature | Maximum points | Method |
